@@ -2,8 +2,7 @@ name: Release
 
 on:
   push:
-    tags:
-      - "v*"
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -71,7 +70,7 @@ jobs:
       - name: Build Flatpak bundle
         run: |
           set -euo pipefail
-          VERSION="${GITHUB_REF_NAME#v}"
+          VERSION="$(sed -nE 's/^version = "([^"]+)".*/\1/p' Cargo.toml | head -n1)"
           flatpak-builder --user --install-deps-from=flathub --force-clean \
             --repo=repo build-dir packaging/flatpak/io.github.tamaaa25.DuskCourier.yml
           flatpak build-bundle repo "dist/dusk-courier-${VERSION}-x86_64.flatpak" \
@@ -128,17 +127,28 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Verify tag matches Cargo.toml version
+      - name: Determine release tag and title
+        id: meta
         run: |
           set -euo pipefail
-          TAG_VERSION="${GITHUB_REF_NAME#v}"
-          PKG_VERSION="$(sed -nE 's/^version = "([^"]+)".*/\1/p' Cargo.toml | head -n1)"
-          echo "Tag: ${TAG_VERSION} / Cargo.toml: ${PKG_VERSION}"
-          test -n "${PKG_VERSION}"
-          test "${TAG_VERSION}" = "${PKG_VERSION}" || {
-            echo "Tag ${GITHUB_REF_NAME} tidak cocok dengan versi Cargo.toml (${PKG_VERSION})." >&2
-            exit 1
-          }
+          VERSION="$(sed -nE 's/^version = "([^"]+)".*/\1/p' Cargo.toml | head -n1)"
+          test -n "${VERSION}"
+          if [ "${GITHUB_REF_TYPE}" = "tag" ]; then
+            TAG="${GITHUB_REF_NAME}"
+            PKG_VERSION="${TAG#v}"
+            echo "Tag: ${TAG} / Cargo.toml: ${VERSION}"
+            if [ "${PKG_VERSION}" != "${VERSION}" ]; then
+              echo "Tag ${TAG} tidak cocok dengan versi Cargo.toml (${VERSION})." >&2
+              exit 1
+            fi
+            NAME="Dusk Courier ${TAG}"
+          else
+            TAG="v${VERSION}-build.${GITHUB_RUN_NUMBER}"
+            NAME="Dusk Courier v${VERSION} (build ${GITHUB_RUN_NUMBER})"
+            echo "Branch push ${GITHUB_REF_NAME}: releasing ${TAG}"
+          fi
+          echo "tag=${TAG}" >> "${GITHUB_OUTPUT}"
+          echo "name=${NAME}" >> "${GITHUB_OUTPUT}"
 
       - name: Download build artifacts
         uses: actions/download-artifact@v4
@@ -157,7 +167,9 @@ jobs:
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
-          name: Dusk Courier ${{ github.ref_name }}
+          tag_name: ${{ steps.meta.outputs.tag }}
+          name: ${{ steps.meta.outputs.name }}
+          target_commitish: ${{ github.sha }}
           generate_release_notes: true
           fail_on_unmatched_files: true
           files: |

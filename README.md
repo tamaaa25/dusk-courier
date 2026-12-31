@@ -201,23 +201,28 @@ Manifest Flatpak berada di `packaging/flatpak/io.github.tamaaa25.DuskCourier.yml
 
 ### Rilis otomatis (GitHub Actions)
 
-Workflow `.github/workflows/release.yml` dipicu saat tag `v*` di-push:
-
-```bash
-git tag v0.1.0
-git push origin v0.1.0
-```
-
-Workflow akan:
+Workflow `.github/workflows/release.yml` berjalan pada **setiap `git push`** (semua branch dan tag) serta dapat dipicu manual lewat `workflow_dispatch`:
 
 1. Membangun binary Linux portable beserta `.tar.gz`.
 2. Membuat paket `.rpm` dengan `cargo-generate-rpm`.
 3. Mem-vendor crate lalu membangun bundle Flatpak dengan `flatpak-builder`.
 4. Membangun `.exe` Windows MSVC.
-5. Memeriksa kesesuaian tag dengan versi di `Cargo.toml`.
-6. Membuat `SHA256SUMS.txt` dan menerbitkan semua artefak ke GitHub Release.
+5. Membuat `SHA256SUMS.txt` dan menerbitkan semua artefak ke GitHub Release.
 
-Pastikan versi di `Cargo.toml` dinaikkan sebelum membuat tag rilis baru agar tag dan paket selalu sinkron.
+Aturan tag rilis:
+
+- **Push branch biasa** (misalnya `main`): rilis dibuat otomatis dengan tag `v<versi>-build.<nomor-run>`, mis. `v0.1.0-build.12`, sehingga setiap push selalu menghasilkan rilis baru yang bisa diunduh.
+- **Push tag resmi** `vX.Y.Z`: tag harus sama dengan versi di `Cargo.toml`; rilis diterbitkan dengan tag tersebut dan menjadi rilis stabil terbaru untuk auto-update.
+
+Naikkan versi di `Cargo.toml` sebelum push bila perubahan ingin ditawarkan sebagai pembaruan otomatis:
+
+```bash
+# contoh: ubah version = "0.1.0" menjadi "0.2.0" di Cargo.toml
+git commit -am "Rilis v0.2.0"
+git push origin main
+git tag v0.2.0
+git push origin v0.2.0
+```
 
 ---
 
