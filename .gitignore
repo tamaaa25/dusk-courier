@@ -1,0 +1,12 @@
+/target
+/dist
+/build-dir
+/flatpak-repo
+/flatpak-build
+/.flatpak-builder
+/vendor
+/.cargo
+*.rpm
+*.flatpak
+*.AppImage
+.DS_Store

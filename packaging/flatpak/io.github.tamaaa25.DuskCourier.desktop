@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=Dusk Courier
+Comment=Bawa cahaya melintasi senja dalam endless runner 2D prosedural
+Exec=dusk-courier
+Icon=io.github.tamaaa25.DuskCourier
+Terminal=false
+Type=Application
+Categories=Game;ArcadeGame;
+Keywords=game;runner;endless;platformer;dusk;courier;
+StartupNotify=true
+StartupWMClass=io.github.tamaaa25.DuskCourier

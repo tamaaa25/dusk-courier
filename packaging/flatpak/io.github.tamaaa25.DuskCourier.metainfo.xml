@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.tamaaa25.DuskCourier</id>
+  <name>Dusk Courier</name>
+  <summary>Endless runner 2D prosedural: bawa cahaya melintasi senja</summary>
+  <metadata_license>MIT</metadata_license>
+  <project_license>MIT</project_license>
+  <developer_name>tamaaa25</developer_name>
+  <description>
+    <p>
+      Dusk Courier adalah game endless runner 2D side-scrolling native yang dibuat dengan Rust dan
+      macroquad. Semua grafis, efek, gunung, pinus, lentera, dan partikel dihasilkan secara prosedural
+      tanpa aset gambar atau audio eksternal.
+    </p>
+    <p>
+      Larilah melintasi padang senja yang berganti perlahan dari sore, senja, malam, hingga fajar.
+      Kumpulkan lentera untuk menjaga kombo dan momentum, lompati jurang, hancurkan batu tajam dengan
+      dash, lalu picu Arus Senja untuk menambah kecepatan dan jangkauan lentera.
+    </p>
+    <ul>
+      <li>Lompat, lompat ganda, dan dash yang menghancurkan batu tajam</li>
+      <li>Parallax gunung dan hutan pinus dengan kabut serta kunang-kunang</li>
+      <li>Skor, kombo, papan rekor lokal, dan pembaruan otomatis dari GitHub Releases</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">io.github.tamaaa25.DuskCourier.desktop</launchable>
+  <provides>
+    <binary>dusk-courier</binary>
+  </provides>
+  <url type="homepage">https://github.com/tamaaa25/dusk-courier</url>
+  <url type="bugtracker">https://github.com/tamaaa25/dusk-courier/issues</url>
+  <url type="vcs-browser">https://github.com/tamaaa25/dusk-courier</url>
+  <categories>
+    <category>Game</category>
+    <category>ArcadeGame</category>
+  </categories>
+  <keywords>
+    <keyword>endless runner</keyword>
+    <keyword>platformer</keyword>
+    <keyword>procedural</keyword>
+    <keyword>dusk</keyword>
+  </keywords>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.1.0" date="2026-12-31">
+      <description>
+        <p>Rilis perdana Dusk Courier.</p>
+        <ul>
+          <li>Dunia senja prosedural dengan siklus langit sore hingga fajar</li>
+          <li>Kontrol lompat ganda, variable jump height, dan dash</li>
+          <li>Lentera, kombo, momentum, Arus Senja, serta rekor lokal</li>
+          <li>Pemeriksa dan pemasang pembaruan otomatis dari GitHub Releases</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+</component>

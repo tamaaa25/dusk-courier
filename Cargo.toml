@@ -1,0 +1,47 @@
+[package]
+name = "dusk-courier"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+description = "Dusk Courier - a procedural 2D side-scrolling endless runner about carrying lantern light through the dusk."
+license = "MIT"
+repository = "https://github.com/tamaaa25/dusk-courier"
+authors = ["tamaaa25"]
+keywords = ["game", "endless-runner", "macroquad", "procedural"]
+categories = ["games"]
+
+[dependencies]
+macroquad = "0.4.16"
+semver = "1.0"
+serde_json = "1.0"
+ureq = { version = "3.6", default-features = false, features = [
+    "rustls-no-provider",
+    "rustls-webpki-roots",
+    "gzip",
+] }
+# Pure-Rust TLS backend using ring, so builds do not need nasm/cmake for aws-lc-rs.
+rustls = { version = "0.23", default-features = false, features = [
+    "ring",
+    "std",
+    "tls12",
+] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
+
+# Metadata consumed by `cargo generate-rpm`.
+[package.metadata.generate-rpm]
+name = "dusk-courier"
+summary = "Procedural 2D side-scrolling endless runner"
+auto-req = "builtin"
+require-sh = false
+assets = [
+    { source = "target/release/dusk-courier", dest = "/usr/bin/dusk-courier", mode = "755" },
+    { source = "packaging/flatpak/io.github.tamaaa25.DuskCourier.desktop", dest = "/usr/share/applications/io.github.tamaaa25.DuskCourier.desktop", mode = "644" },
+    { source = "packaging/flatpak/io.github.tamaaa25.DuskCourier.svg", dest = "/usr/share/icons/hicolor/scalable/apps/io.github.tamaaa25.DuskCourier.svg", mode = "644" },
+    { source = "packaging/flatpak/io.github.tamaaa25.DuskCourier.metainfo.xml", dest = "/usr/share/metainfo/io.github.tamaaa25.DuskCourier.metainfo.xml", mode = "644" },
+    { source = "README.md", dest = "/usr/share/doc/dusk-courier/README.md", mode = "644" },
+]

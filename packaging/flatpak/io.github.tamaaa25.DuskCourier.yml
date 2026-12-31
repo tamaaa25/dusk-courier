@@ -1,0 +1,38 @@
+app-id: io.github.tamaaa25.DuskCourier
+runtime: org.freedesktop.Platform
+runtime-version: "24.08"
+sdk: org.freedesktop.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
+command: dusk-courier
+finish-args:
+  - --socket=x11
+  - --share=ipc
+  - --device=dri
+  - --share=network
+  - --talk-name=org.freedesktop.portal.Desktop
+modules:
+  - name: dusk-courier
+    buildsystem: simple
+    build-options:
+      append-path: /usr/lib/sdk/rust-stable/bin
+      env:
+        CARGO_HOME: /run/build/dusk-courier/cargo-home
+    build-commands:
+      - cargo build --release --offline --locked
+      - install -Dm755 target/release/dusk-courier /app/bin/dusk-courier
+      - install -Dm644 packaging/flatpak/io.github.tamaaa25.DuskCourier.desktop /app/share/applications/io.github.tamaaa25.DuskCourier.desktop
+      - install -Dm644 packaging/flatpak/io.github.tamaaa25.DuskCourier.svg /app/share/icons/hicolor/scalable/apps/io.github.tamaaa25.DuskCourier.svg
+      - install -Dm644 packaging/flatpak/io.github.tamaaa25.DuskCourier.metainfo.xml /app/share/metainfo/io.github.tamaaa25.DuskCourier.metainfo.xml
+    sources:
+      - type: dir
+        path: ../..
+        skip:
+          - .git
+          - .github
+          - .flatpak-builder
+          - target
+          - dist
+          - build-dir
+          - repo
+          - "*.dll"
