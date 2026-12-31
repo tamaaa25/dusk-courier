@@ -211,8 +211,8 @@ Workflow `.github/workflows/release.yml` berjalan pada **setiap `git push`** (se
 
 Aturan tag rilis:
 
-- **Push branch biasa** (misalnya `main`): rilis dibuat otomatis dengan tag `v<versi>-build.<nomor-run>`, mis. `v0.1.0-build.12`, sehingga setiap push selalu menghasilkan rilis baru yang bisa diunduh.
-- **Push tag resmi** `vX.Y.Z`: tag harus sama dengan versi di `Cargo.toml`; rilis diterbitkan dengan tag tersebut dan menjadi rilis stabil terbaru untuk auto-update.
+- **Push branch biasa** (misalnya `main`): rilis dibuat otomatis dengan tag `v<versi>-build.<nomor-run>`, mis. `v0.1.0-build.12`, dan ditandai **pre-release**, sehingga setiap push selalu menghasilkan rilis baru yang bisa diunduh tanpa menggeser rilis stabil terbaru.
+- **Push tag resmi** `vX.Y.Z`: tag harus sama dengan versi di `Cargo.toml`; rilis diterbitkan sebagai rilis stabil terbaru yang dipakai auto-update.
 
 Naikkan versi di `Cargo.toml` sebelum push bila perubahan ingin ditawarkan sebagai pembaruan otomatis:
 
