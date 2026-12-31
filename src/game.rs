@@ -547,6 +547,13 @@ fn build_popup_layout(view: &Viewport, updater: &Updater) -> Option<PopupLayout>
     })
 }
 
+/// Camera that maps logical canvas coordinates (x right, y down, origin top-left)
+/// onto the screen. `Camera2D::from_display_rect` expects a y-up rect, so the
+/// height must be negative for macroquad's y-down world to appear upright.
+fn build_camera(view: &Viewport) -> Camera2D {
+    Camera2D::from_display_rect(Rect::new(0.0, view.height, view.width, -view.height))
+}
+
 fn build_layout(view: &Viewport, g: &Game) -> Layout {
     Layout {
         menu: menu_layout(view),
@@ -647,7 +654,7 @@ impl Game {
             self.time += dt;
 
             let view = Viewport::from_screen(screen_width(), screen_height());
-            let camera = Camera2D::from_display_rect(Rect::new(0.0, 0.0, view.width, view.height));
+            let camera = build_camera(&view);
             let (mx, my) = mouse_position();
             self.mouse = vec2(mx, my) / view.scale;
             self.updater.handle_events();
@@ -1971,6 +1978,20 @@ mod tests {
         assert_eq!(format_mb(1024 * 1024), "1,0");
         assert_eq!(format_mb(4 * 1024 * 1024 + 512 * 1024), "4,5");
         assert_eq!(format_mb(24 * 1024 * 1024), "24");
+    }
+
+    #[test]
+    fn camera_maps_logical_canvas_top_left_to_top_of_screen() {
+        use macroquad::camera::Camera;
+        let view = Viewport::from_screen(1280.0, 720.0);
+        let m = build_camera(&view).matrix();
+        let top_left = m.transform_point3(vec3(0.0, 0.0, 0.0));
+        let bottom_right = m.transform_point3(vec3(view.width, view.height, 0.0));
+        // NDC y = +1 is the top of the screen, -1 the bottom.
+        assert!((top_left.x + 1.0).abs() < 1e-4);
+        assert!((top_left.y - 1.0).abs() < 1e-4);
+        assert!((bottom_right.x - 1.0).abs() < 1e-4);
+        assert!((bottom_right.y + 1.0).abs() < 1e-4);
     }
 }
 
